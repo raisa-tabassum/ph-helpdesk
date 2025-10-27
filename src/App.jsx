@@ -2,6 +2,7 @@ import "./App.css";
 import Navbar from "./components/Navbar";
 import IssuesManagement from "./IssueManagement";
 import Footer from "./components/Footer";
+import Loading from "./Loading";
 import { Suspense } from "react";
 
 const fetchIssues = async()=>{
@@ -15,7 +16,7 @@ function App() {
     <div>
       <Navbar/>
 
-      <Suspense fallback={"Loading..."}>
+      <Suspense fallback={<Loading/>}>
         <IssuesManagement fetchPromise={fetchPromise}></IssuesManagement>
       </Suspense>
 
